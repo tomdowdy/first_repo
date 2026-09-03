@@ -68,7 +68,7 @@
 \ quick anonymous function
 
 \ : anon here cell - @ ; \  for anonymous function
-2variable anon
+create anon 0 0 , ,
 \ use like :noname and ; but start of anonymous function is stored
 \ at here 2 cells - and xt is stored at here cell -
 \ <<<<<<< HEAD
