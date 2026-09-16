@@ -16,7 +16,7 @@ hex
 create bfr 8 cells allot	
 create tmp 64 cells allot
 
-_fload my_auto.m3
+fload my_auto.m3
 
 marker _reset
 
