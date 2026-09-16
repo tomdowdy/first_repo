@@ -1,7 +1,7 @@
 \ Tests
 
 : >lower ( a n -- a n, string to lower case )
-	2dup for dup @ $20 or over ! 1 + next drop
+	2dup for dup @ $20 or over ! 1 + next drop ;
 
 : compare_ \ ( a1 u1 a2 u2 -- f ) case insensitive string compare
 	rot dup >r over >r min  \ a1 a2 um |r u1 u2
@@ -24,7 +24,7 @@
 	THEN 2drop false ;
   
 : wrds bl word count dup 0= if 2drop exit then tmp $move 
-	tmp count $lower 2drop  
+	tmp count >lower 2drop  
 	0 _wunder ! cr "--- Hilevel ---" type cr _last @
 	BEGIN dup @ count over c@ '_' = _wunder @ and
 		IF 2drop ELSE

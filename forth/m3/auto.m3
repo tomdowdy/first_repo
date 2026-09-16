@@ -16,7 +16,7 @@ hex
 create bfr 8 cells allot	
 create tmp 64 cells allot
 
-fload my_auto.m3
+fload C:\GitHub\first_repo\forth\m3\my_auto.m3
 
 marker _reset
 
