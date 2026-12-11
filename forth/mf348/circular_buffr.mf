@@ -1,0 +1,25 @@
+
+
+0 value _cidx \ points to the tos
+0 value _didx \ points to the tos
+create _cc 9 cells allot
+create _dd 9 cells allot
+7 _cc 8 cells + ! \ points to tos
+7 _dd 8 cells + ! \ points to tos
+
+\ : dpsh _didx 1 + $7 and dup to _didx cells _dd + ! ;
+\ : dpop _didx dup 1 - $7 and to _didx cells _dd + @ ;
+
+: cpsh [ _cc 8 cells + ] literal @ 1 + 7 and dup [ _cc 8 cells + ] literal ! cells [ _cc ] literal + ! ;
+: cpop [ _cc 8 cells + ] literal @ dup 1 - 7 and [ _cc 8 cells + ] literal ! cells [ _cc ] literal + @ ;
+: ctos _cc dup 8 cells + @ cells + @ ;
+: dtos _dd dup 8 cells + @ cells + @ ;
+: cnos _cc dup 8 cells + @ 1 - 7 and cells + @ ;
+: dnos _dd dup 8 cells + @ 1 - 7 and cells + @ ;
+: cdrop [ _cc 8 cells + ] literal dup @ 1 - 7 and swap ! ; 
+: ddrop [ _dd 8 cells + ] literal dup @ 1 - 7 and swap ! ; 
+: dpsh [ _dd 8 cells + ] literal @ 1 + 7 and dup [ _dd 8 cells + ] literal ! cells [ _dd ] literal + ! ;
+: dpop [ _dd 8 cells + ] literal @ dup 1 - 7 and [ _dd 8 cells + ] literal ! cells [ _dd ] literal + @ ;
+
+
+

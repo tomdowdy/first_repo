@@ -1,5 +1,7 @@
 \ Tests
 
+cr cr ." Loading my_auto.m3. "
+
 : >lower ( a n -- a n, string to lower case )
 	2dup for dup @ $20 or over ! 1 + next drop ;
 
@@ -36,3 +38,7 @@
 	2dup tmp count search_ -rot 2drop 0=
 	if 2drop else type space then dup c@ 0= until drop cr ;
 	
+: .. 2drop ;
+: ... drop .. ;
+: .... .. .. ;
+
